@@ -49,7 +49,7 @@ test.describe("Test Runs tab", () => {
 
     await expect(page.getByRole("heading", { name })).toBeVisible();
     await expect(
-      page.getByRole("button", { name: "Add Result" }),
+      page.getByRole("button", { name: "Add your first result" }),
     ).toBeVisible();
 
     await page.goBack();
