@@ -11,13 +11,13 @@ export class TestResultsPage {
 
   async goto(path: string) {
     await this.page.goto(path);
-    await expect(
-      this.page.getByRole("button", { name: "Add Result" }),
-    ).toBeVisible();
+    await expect(this.addButton).toBeVisible();
   }
 
   get addButton() {
-    return this.page.getByRole("button", { name: "Add Result" });
+    return this.page.getByRole("button", {
+      name: /^Add (Result|your first result)$/,
+    });
   }
 
   get dialog() {
