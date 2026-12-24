@@ -27,8 +27,6 @@ import {
 import { cn } from "@/lib/cn";
 import { readStorage, writeStorage } from "@/lib/storage";
 
-export type { NoteEditorValue } from "@/features/notes/editor/useNoteAutosave";
-
 const LazyCodeEditor = lazy(async () => {
   const module = await import("@/components/ui/CodeEditor");
   return { default: module.CodeEditor };

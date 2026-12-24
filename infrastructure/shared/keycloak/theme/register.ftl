@@ -52,7 +52,7 @@
 
     <p class="mt-6 text-center text-sm text-base-content/55">
       Already have an account?
-      <a href="${url.loginUrl}" class="text-primary font-semibold hover:underline">Log in</a>
+      <a href="${url.loginUrl}" class="text-primary font-semibold hover:underline">Sign in</a>
     </p>
   </div>
 </@layout.registrationLayout>

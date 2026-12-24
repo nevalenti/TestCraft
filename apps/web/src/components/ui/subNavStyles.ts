@@ -8,7 +8,3 @@ export const PILL_TAB =
 
 export const PILL_TAB_ACTIVE =
   "!border-border !bg-base-200 !text-base-content shadow-sm";
-
-export const SUB_NAV_ITEM = PILL_TAB;
-
-export const SUB_NAV_ACTIVE = PILL_TAB_ACTIVE;

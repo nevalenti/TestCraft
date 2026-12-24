@@ -3,7 +3,7 @@ import { queryOptions } from "@tanstack/react-query";
 import { queryKeys } from "@/api/queryKeys";
 import * as sdk from "@/api/sdk";
 
-export const dashboardApi = {
+const dashboardApi = {
   getSummary: async () => {
     const { data } = await sdk.getDashboardSummary();
     return data;

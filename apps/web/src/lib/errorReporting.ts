@@ -32,7 +32,7 @@ export const scrubEvent = (event: ErrorEvent): ErrorEvent => {
   return event;
 };
 
-export const scrubBreadcrumb = (breadcrumb: Breadcrumb): Breadcrumb => {
+const scrubBreadcrumb = (breadcrumb: Breadcrumb): Breadcrumb => {
   scrubUrls(breadcrumb.data);
   return breadcrumb;
 };
