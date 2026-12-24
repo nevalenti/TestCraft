@@ -69,12 +69,23 @@ jobs:
       - name: Helm dependency update
         run: helm dependency update infrastructure/helm/testcraft
 
+      - name: Copy the chart with symlinks resolved
+        run: cp -rL infrastructure/helm/testcraft "$RUNNER_TEMP/testcraft"
+
       - name: Scan Helm chart
         continue-on-error: ${{ github.event_name == 'push' }}
         run: |
-          checkov -d infrastructure/helm/testcraft --framework helm \
+          status=0
+          checkov -d "$RUNNER_TEMP/testcraft" --framework helm \
             --baseline infrastructure/helm/testcraft/.checkov.baseline \
-            -o cli -o sarif --output-file-path console,checkov-helm.sarif
+            -o cli -o sarif --output-file-path console,checkov-helm.sarif \
+            2> "$RUNNER_TEMP/checkov-helm.log" || status=$?
+          cat "$RUNNER_TEMP/checkov-helm.log" >&2
+          if grep -q "Failed processing helm chart" "$RUNNER_TEMP/checkov-helm.log"; then
+            echo "::error::Checkov could not render the chart, so it scanned nothing"
+            exit 1
+          fi
+          exit "$status"
 
       - name: Scan Dockerfiles
         continue-on-error: ${{ github.event_name == 'push' }}
