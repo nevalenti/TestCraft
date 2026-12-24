@@ -153,7 +153,7 @@ export const AccountPage = () => {
           keycloak.logout({ redirectUri: location.origin + "/" })
         }
         title="Sign out?"
-        description="You will be returned to the login page."
+        description="You will be returned to the sign-in page."
         confirmLabel="Sign out"
         confirmClassName="btn-error"
         confirmIcon={

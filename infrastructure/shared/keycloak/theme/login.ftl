@@ -1,5 +1,5 @@
 <#import "template.ftl" as layout>
-<@layout.registrationLayout displayMessage=displayMessage pageTitle="TestCraft - Log in">
+<@layout.registrationLayout displayMessage=displayMessage pageTitle="TestCraft - Sign in">
   <div class="rounded-xl bg-base-100 shadow-card px-8 py-9" style="border: 1px solid var(--color-border);">
 
     <div class="mb-6 text-center">
@@ -69,11 +69,11 @@
               <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9"/>
               </svg>
-              Log in
+              Sign in
             </span>
           </span>
           <span id="kc-login-busy" class="hidden items-center gap-2">
-            <span class="loading loading-spinner loading-sm"></span> Logging in...
+            <span class="loading loading-spinner loading-sm"></span> Signing in…
           </span>
         </button>
       </div>

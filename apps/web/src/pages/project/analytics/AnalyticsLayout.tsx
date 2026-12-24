@@ -7,7 +7,7 @@ import {
 import { getRouteApi, Link, Outlet } from "@tanstack/react-router";
 
 import { SubNav } from "@/components/ui/SubNav";
-import { SUB_NAV_ACTIVE, SUB_NAV_ITEM } from "@/components/ui/subNavStyles";
+import { PILL_TAB, PILL_TAB_ACTIVE } from "@/components/ui/subNavStyles";
 
 const routeApi = getRouteApi("/_app/projects/$projectId/analytics");
 
@@ -20,8 +20,8 @@ export const AnalyticsLayout = () => {
         <Link
           to="/projects/$projectId/analytics/trend"
           params={{ projectId }}
-          className={SUB_NAV_ITEM}
-          activeProps={{ className: SUB_NAV_ACTIVE }}
+          className={PILL_TAB}
+          activeProps={{ className: PILL_TAB_ACTIVE }}
         >
           <ArrowTrendingUpIcon className="size-3.5 shrink-0" />
           Trend
@@ -29,8 +29,8 @@ export const AnalyticsLayout = () => {
         <Link
           to="/projects/$projectId/analytics/flaky"
           params={{ projectId }}
-          className={SUB_NAV_ITEM}
-          activeProps={{ className: SUB_NAV_ACTIVE }}
+          className={PILL_TAB}
+          activeProps={{ className: PILL_TAB_ACTIVE }}
         >
           <ExclamationTriangleIcon className="size-3.5 shrink-0" />
           Flaky Tests
@@ -38,8 +38,8 @@ export const AnalyticsLayout = () => {
         <Link
           to="/projects/$projectId/analytics/suite"
           params={{ projectId }}
-          className={SUB_NAV_ITEM}
-          activeProps={{ className: SUB_NAV_ACTIVE }}
+          className={PILL_TAB}
+          activeProps={{ className: PILL_TAB_ACTIVE }}
         >
           <Squares2X2Icon className="size-3.5 shrink-0" />
           Suite Breakdown
@@ -47,8 +47,8 @@ export const AnalyticsLayout = () => {
         <Link
           to="/projects/$projectId/analytics/comparison"
           params={{ projectId }}
-          className={SUB_NAV_ITEM}
-          activeProps={{ className: SUB_NAV_ACTIVE }}
+          className={PILL_TAB}
+          activeProps={{ className: PILL_TAB_ACTIVE }}
         >
           <ArrowsRightLeftIcon className="size-3.5 shrink-0" />
           Run Comparison

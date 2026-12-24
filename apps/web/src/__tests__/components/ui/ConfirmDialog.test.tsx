@@ -1,19 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeAll, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
-
-beforeAll(() => {
-  HTMLDialogElement.prototype.showModal = vi.fn(function (
-    this: HTMLDialogElement,
-  ) {
-    this.setAttribute("open", "");
-  });
-  HTMLDialogElement.prototype.close = vi.fn(function (this: HTMLDialogElement) {
-    this.removeAttribute("open");
-  });
-});
 
 const defaultProps = {
   isOpen: true,
@@ -97,7 +86,7 @@ describe("ConfirmDialog tones", () => {
         onClose={vi.fn()}
         onConfirm={vi.fn()}
         title="Sign out?"
-        description="You will be returned to the login page."
+        description="You will be returned to the sign-in page."
         confirmLabel="Sign out"
         tone="neutral"
       />,
@@ -115,7 +104,7 @@ describe("ConfirmDialog tones", () => {
         onClose={vi.fn()}
         onConfirm={vi.fn()}
         title="Sign out?"
-        description="You will be returned to the login page."
+        description="You will be returned to the sign-in page."
         confirmLabel="Sign out"
         confirmClassName="btn-error"
         confirmIcon={<svg data-testid="confirm-icon" />}

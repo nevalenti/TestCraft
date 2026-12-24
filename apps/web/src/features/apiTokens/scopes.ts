@@ -1,6 +1,6 @@
 import type { ApiTokenScope } from "@testcraft/types";
 
-export type ScopeAccess = "none" | "read" | "write";
+type ScopeAccess = "none" | "read" | "write";
 
 export const TOKEN_RESOURCES = [
   { resource: "runs", label: "Test runs", canWrite: true },
@@ -14,7 +14,7 @@ export const TOKEN_RESOURCES = [
   { resource: "analytics", label: "Analytics", canWrite: false },
 ] as const;
 
-export type TokenResource = (typeof TOKEN_RESOURCES)[number]["resource"];
+type TokenResource = (typeof TOKEN_RESOURCES)[number]["resource"];
 
 export type TokenAccess = Record<TokenResource, ScopeAccess>;
 

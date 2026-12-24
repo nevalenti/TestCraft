@@ -3,7 +3,7 @@ import { getRouteApi, Link, Outlet } from "@tanstack/react-router";
 
 import { ErrorState } from "@/components/ui/ErrorState";
 import { SubNav } from "@/components/ui/SubNav";
-import { SUB_NAV_ACTIVE, SUB_NAV_ITEM } from "@/components/ui/subNavStyles";
+import { PILL_TAB, PILL_TAB_ACTIVE } from "@/components/ui/subNavStyles";
 import { useProject } from "@/features/projects/hooks";
 import { useProjectPermissions } from "@/features/projects/permissions";
 
@@ -28,8 +28,8 @@ export const ProjectSettingsLayout = () => {
         <Link
           to="/projects/$projectId/settings/tokens"
           params={{ projectId }}
-          className={SUB_NAV_ITEM}
-          activeProps={{ className: SUB_NAV_ACTIVE }}
+          className={PILL_TAB}
+          activeProps={{ className: PILL_TAB_ACTIVE }}
         >
           <KeyIcon className="size-3.5 shrink-0" aria-hidden="true" />
           API Tokens
@@ -37,8 +37,8 @@ export const ProjectSettingsLayout = () => {
         <Link
           to="/projects/$projectId/settings/notifications"
           params={{ projectId }}
-          className={SUB_NAV_ITEM}
-          activeProps={{ className: SUB_NAV_ACTIVE }}
+          className={PILL_TAB}
+          activeProps={{ className: PILL_TAB_ACTIVE }}
         >
           <BellIcon className="size-3.5 shrink-0" aria-hidden="true" />
           Notifications
@@ -46,8 +46,8 @@ export const ProjectSettingsLayout = () => {
         <Link
           to="/projects/$projectId/settings/members"
           params={{ projectId }}
-          className={SUB_NAV_ITEM}
-          activeProps={{ className: SUB_NAV_ACTIVE }}
+          className={PILL_TAB}
+          activeProps={{ className: PILL_TAB_ACTIVE }}
         >
           <UsersIcon className="size-3.5 shrink-0" aria-hidden="true" />
           Members

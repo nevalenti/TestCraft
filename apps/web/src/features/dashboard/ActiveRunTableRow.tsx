@@ -1,10 +1,7 @@
 import { BoltIcon, ClockIcon } from "@heroicons/react/24/solid";
-import { Link } from "@tanstack/react-router";
 import type { Project, TestRun, TestRunSummary } from "@testcraft/types";
 
-import { MetaPill } from "@/components/ui/MetaPill";
-import { formatCiRunName } from "@/features/dashboard/format";
-import { RunAvatarBubble } from "@/features/testRuns/RunAvatarBubble";
+import { DashboardRunRow } from "@/features/dashboard/DashboardRunRow";
 import {
   ResultsBadgesSkeleton,
   RunMiniBadges,
@@ -62,67 +59,28 @@ export const ActiveRunTableRow = ({
   }
 
   return (
-    <tr
-      data-testid="active-run-row"
-      className="group border-b border-border/60 transition-colors last:border-b-0 hover:bg-base-300"
-    >
-      <td>
-        <Link
-          to="/projects/$projectId/runs/$runId"
-          params={{ projectId: run.project_id, runId: run.id }}
-          className="flex min-w-56 items-center gap-2.5"
-        >
-          <RunAvatarBubble
-            badgeClass={
-              hasResults
-                ? "bg-warning/15 text-warning"
-                : "subtle-surface text-fg-muted"
-            }
-            badgeIcon={
-              hasResults ? (
-                <BoltIcon className="size-4" />
-              ) : (
-                <ClockIcon className="size-4" />
-              )
-            }
-            executedByName={run.executed_by_name}
-            source={run.source}
-          />
-          <span className="flex min-w-0 flex-col">
-            <span
-              className="truncate text-sm font-semibold group-hover:underline"
-              title={run.name}
-            >
-              {formatCiRunName(run.name)}
-            </span>
-            <span className="truncate text-xs text-fg-subtle">
-              {run.environment}
-              {run.source && ` · ${run.source}`}
-            </span>
-          </span>
-        </Link>
-      </td>
-      <td>
-        {project ? (
-          <Link
-            to="/projects/$projectId/runs"
-            params={{ projectId: project.id }}
-            className="inline-flex"
-          >
-            <MetaPill className="transition-colors hover:text-base-content">
-              {project.name}
-            </MetaPill>
-          </Link>
+    <DashboardRunRow
+      testId="active-run-row"
+      run={run}
+      project={project}
+      badgeClass={
+        hasResults
+          ? "bg-warning/15 text-warning"
+          : "subtle-surface text-fg-muted"
+      }
+      badgeIcon={
+        hasResults ? (
+          <BoltIcon className="size-4" />
         ) : (
-          <span data-empty className="text-xs text-fg-subtle">
-            —
-          </span>
-        )}
-      </td>
-      <td>{resultContent}</td>
-      <td className="text-xs whitespace-nowrap text-fg-muted tabular-nums">
-        {formatElapsed(run.created_at)} ago
-      </td>
-    </tr>
+          <ClockIcon className="size-4" />
+        )
+      }
+      results={resultContent}
+      time={
+        <td className="text-xs whitespace-nowrap text-fg-muted tabular-nums">
+          {formatElapsed(run.created_at)} ago
+        </td>
+      }
+    />
   );
 };

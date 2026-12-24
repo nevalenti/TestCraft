@@ -14,7 +14,7 @@ const schema = z.object({
 
 type FormValues = z.infer<typeof schema>;
 
-export interface CopyTarget {
+interface CopyTarget {
   label: string;
   defaultValue: string;
   options: { value: string; label: string }[];

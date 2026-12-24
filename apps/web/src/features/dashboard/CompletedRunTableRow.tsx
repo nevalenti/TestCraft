@@ -3,13 +3,10 @@ import {
   ClockIcon,
   XCircleIcon,
 } from "@heroicons/react/24/solid";
-import { Link } from "@tanstack/react-router";
 import type { Project, TestRun, TestRunSummary } from "@testcraft/types";
 
-import { MetaPill } from "@/components/ui/MetaPill";
 import { RelativeTime } from "@/components/ui/RelativeTime";
-import { formatCiRunName } from "@/features/dashboard/format";
-import { RunAvatarBubble } from "@/features/testRuns/RunAvatarBubble";
+import { DashboardRunRow } from "@/features/dashboard/DashboardRunRow";
 import {
   ResultsBadgesSkeleton,
   RunMiniBadges,
@@ -109,57 +106,18 @@ export const CompletedRunTableRow = ({
   }
 
   return (
-    <tr
-      data-testid="completed-run-row"
-      className="group border-b border-border/60 transition-colors last:border-b-0 hover:bg-base-300"
-    >
-      <td>
-        <Link
-          to="/projects/$projectId/runs/$runId"
-          params={{ projectId: run.project_id, runId: run.id }}
-          className="flex min-w-56 items-center gap-2.5"
-        >
-          <RunAvatarBubble
-            badgeClass={avatarBadge.className}
-            badgeIcon={avatarBadge.icon}
-            executedByName={run.executed_by_name}
-            source={run.source}
-          />
-          <span className="flex min-w-0 flex-col">
-            <span
-              className="truncate text-sm font-semibold group-hover:underline"
-              title={run.name}
-            >
-              {formatCiRunName(run.name)}
-            </span>
-            <span className="truncate text-xs text-fg-subtle">
-              {run.environment}
-              {run.source && ` · ${run.source}`}
-            </span>
-          </span>
-        </Link>
-      </td>
-      <td>
-        {project ? (
-          <Link
-            to="/projects/$projectId/runs"
-            params={{ projectId: project.id }}
-            className="inline-flex"
-          >
-            <MetaPill className="transition-colors hover:text-base-content">
-              {project.name}
-            </MetaPill>
-          </Link>
-        ) : (
-          <span data-empty className="text-xs text-fg-subtle">
-            —
-          </span>
-        )}
-      </td>
-      <td>{resultContent}</td>
-      <td className="text-xs text-fg-muted">
-        <RelativeTime value={run.updated_at ?? run.created_at} />
-      </td>
-    </tr>
+    <DashboardRunRow
+      testId="completed-run-row"
+      run={run}
+      project={project}
+      badgeClass={avatarBadge.className}
+      badgeIcon={avatarBadge.icon}
+      results={resultContent}
+      time={
+        <td className="text-xs text-fg-muted">
+          <RelativeTime value={run.updated_at ?? run.created_at} />
+        </td>
+      }
+    />
   );
 };
